@@ -168,8 +168,8 @@ No driver, dataframe library, NumPy or Arrow is a base requirement; they arrive 
 - **python-verify-live-db.yml**: Live-database runs (postgres, mysql, …) via Docker targets
 
 ### Release Process
-- **build-and-release-package.yml**: Shared release-chain workflow. PRs build and verify a candidate; merging a PR performs no release action (no tag, no GitHub release, no wheels-repository PR). PyPI publication is manual only: `workflow_dispatch` with `publish=true` on `main`, approved in the protected `pypi` environment (Trusted Publishing)
-  - Supports production, RC, and beta releases
+- **build-and-release-package.yml**: Shared release-chain workflow. PRs and manual `workflow_dispatch` runs build and verify a candidate (no-upload rehearsals); merging a PR performs no release action (no tag, no GitHub release, no wheels-repository PR). PyPI publication is triggered only by pushing a tag `v<__version__>` on a commit on `main` (`git tag -a vX.Y.Z <main-sha> -m vX.Y.Z && git push origin vX.Y.Z`), validated before building and approved in the protected `pypi` environment (Trusted Publishing; tag policy `v*` only)
+  - Version is the `__version__.py` string; no prerelease suffixing by the workflow
   - Generates SBOMs (Software Bill of Materials)
 - **main-release-branch-validation.yml** / **main-release-build-dependencies.yml**: PRs to `main` must come from `release/*` or `hotfix/*` and pass a build-dependency check
 
@@ -282,7 +282,7 @@ Runnable recipes per capability live in `examples/` (connections, inspection, mu
 
 ## Versioning Strategy
 
-Release tags use CalVer `vYY.MM.MICRO` (e.g. `v25.10.0`, `v26.4.0`). The release workflow reads the base version from `hatch version` (`src/mountainash_data/__version__.py`, must be `X.Y.Z`) and supports production, RC and beta releases.
+Versions are the PEP 440 string in `src/mountainash_data/__version__.py` (e.g. `0.1.0`); CalVer is retired. A release is a tag `v` + exactly that string on a commit on `main`; the workflow validates this before building (see `RELEASE.md`).
 
 ## Configuration and Settings
 
