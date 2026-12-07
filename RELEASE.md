@@ -54,7 +54,7 @@ After the promotion PR merges to `main`, tag the `main` commit with `v` plus exa
 `__version__`, push the tag, then approve the `pypi` deployment:
 
 ```sh
-git tag -a vX.Y.Z <main-sha> -m vX.Y.Z && git push origin vX.Y.Z
+../mountainash-central/05.devops/releases/shared/release.sh mountainash-data   # checks, tags v<__version__> on main, follows the run, confirms PyPI
 ```
 
 The tag push runs the workflow. `build-and-verify` first validates, before building,
