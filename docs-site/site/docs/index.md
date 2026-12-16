@@ -10,7 +10,7 @@ description: 'The physical data layer of the mountainash ecosystem: configuratio
 **The physical data layer of the mountainash ecosystem: connections from configuration, database tables for mountainash expressions, and portable writes back, across 20 databases from in-memory DuckDB to PostgreSQL, Snowflake and BigQuery.**
 
 !!! warning "Experimental"
-    mountainash-data 0.1.0 is experimental and not yet ready for production use. Its APIs can change between versions, and it is not yet published on PyPI.
+    mountainash-data is experimental and not yet ready for production use. Its APIs can change between versions.
 
 [Ibis](https://ibis-project.org/) already connects Python to each of these engines and compiles queries for them, and a script that only needs a connection and a query can use Ibis on its own. A pipeline needs more around the query. Connection details differ between a laptop, staging and production, and belong in configuration files and environment variables rather than code. Passwords and tokens belong in a secret store. The business logic should run on a local dataframe in tests and on a warehouse table in production, and it often has to join that table with reference data held in Python. Then the results go back to the database, idempotently, as one unit that either lands or rolls back.
 
@@ -129,6 +129,3 @@ The dialect came from the profile class and the database file from the configura
 - [An end-to-end pipeline](chapters/12-an-end-to-end-pipeline/index.md) builds the example above out from a configuration file to an inspected result, and runs it unchanged on DuckDB and SQLite.
 - The [chapter list](chapters/index.md) shows everything the documentation covers, and the [FAQ](faq.md) and [glossary](glossary.md) answer common questions and define terms.
 - [About](about.md) explains why the package exists and the design ideas behind it, and has the license and the link to the code repository.
-
-!!! note "Development baseline"
-    This documentation describes the `mountainash-data` 0.1.0 development baseline, which requires Python 3.12 or later and Ibis 12 or later. Until its dependencies are published, install it from development checkouts alongside `mountainash-settings`, `mountainash-auth-client` and, for the ecosystem examples, `mountainash`, as described in [Installing and connecting](chapters/02-installing-and-connecting/index.md).

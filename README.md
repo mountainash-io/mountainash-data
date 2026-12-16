@@ -38,8 +38,13 @@ statements with 30.18.0, and 30.22.0 still fails table deletion. The shared
 Mountainash/Data development rehearsal uses Ibis 12.0.0, SQLGlot 30.17.0 and
 DuckDB 1.5.6. These are test pins, not exact public runtime requirements.
 
-This README describes the **0.1.0 development baseline**. Until the runtime
-dependency chain is published, install development checkouts together. From the
+Install from PyPI:
+
+```bash
+python -m pip install "mountainash-data[sqlite,duckdb]"
+```
+
+To work on the package itself, install development checkouts together. From the
 directory that will contain the repositories:
 
 ```bash

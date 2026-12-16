@@ -26,7 +26,13 @@ date: 2026-10-29
 
 Some extras also need system software. SQL Server needs an ODBC driver manager and the Microsoft ODBC driver; MySQL may need client development libraries when no wheel is available; local PySpark needs Java; and a source build of RisingWave's `psycopg2` needs `pg_config`.
 
-At the 0.1.0 development baseline, `mountainash-settings` and `mountainash-auth-client` are installed from sibling checkouts alongside this package:
+Install from PyPI:
+
+```bash
+python -m pip install "mountainash-data[sqlite,duckdb]"
+```
+
+To work on the package itself, install `mountainash-settings` and `mountainash-auth-client` from sibling checkouts alongside it:
 
 ```bash
 git clone --branch develop https://github.com/mountainash-io/mountainash-settings.git

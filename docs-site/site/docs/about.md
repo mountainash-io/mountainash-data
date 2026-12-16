@@ -10,7 +10,7 @@ description: 'Why mountainash-data exists, the design ideas behind it, where it 
 **Ibis compiles your queries for each database. mountainash-data connects those databases to your configuration, your mountainash logic and the writes that land the results.**
 
 !!! warning "Experimental"
-    mountainash-data 0.1.0 is experimental and not yet ready for production use. Its APIs can change between versions, and it is not yet published on PyPI.
+    mountainash-data is experimental and not yet ready for production use. Its APIs can change between versions.
 
 ## Why it exists
 
