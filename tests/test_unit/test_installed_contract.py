@@ -11,8 +11,8 @@ import pytest
 @pytest.mark.parametrize(
     ("name", "accepted", "rejected"),
     [
-        ("mountainash-settings", "0.1.0", ("0.2", "26.5.0")),
-        ("mountainash-auth-client", "0.1.0", ("0.0.9", "0.2.0", "26.6.1")),
+        ("mountainash-settings", ("0.1.0", "0.2.0", "26.5.0"), ("0.0.9",)),
+        ("mountainash-auth-client", ("0.1.0", "0.2.0", "26.6.1"), ("0.0.9",)),
     ],
 )
 def test_internal_dependencies_are_unconditional(name, accepted, rejected):
@@ -21,7 +21,8 @@ def test_internal_dependencies_are_unconditional(name, accepted, rejected):
     assert len(matches) == 1
     requirement = matches[0]
     assert requirement.marker is None
-    assert accepted in requirement.specifier
+    for version in accepted:
+        assert version in requirement.specifier
     for version in rejected:
         assert version not in requirement.specifier
 
