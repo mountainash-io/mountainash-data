@@ -30,8 +30,9 @@ package does not plan automatic joins between different database connections.
 ## Installation
 
 Requires **Python 3.12+** and **Ibis 12+**. The base package depends on
-`mountainash-settings` 0.1 and `mountainash-auth-client` 0.1, but installs no database
-driver or dataframe library. Add the extra for each backend you use.
+`mountainash-settings>=0.1.0` and `mountainash-auth-client>=0.1.0`, with no
+internal upper bounds from the next release. It installs no database driver or
+dataframe library. Add the extra for each backend you use.
 
 SQLGlot is constrained to `>=29.0.1,<30.18.0`: Ibis 12 emits invalid DROP
 statements with 30.18.0, and 30.22.0 still fails table deletion. The shared

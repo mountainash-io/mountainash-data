@@ -167,7 +167,7 @@ The adoption status of each dialect is listed in [Supported databases and limits
 <!-- concept:168 -->
 ## How mountainash borrows a connection
 
-The [`mountainash`](https://github.com/mountainash-io/mountainash) package uses connection adoption itself. Its `ibis` extra declares a dependency on `mountainash-data` (`mountainash-data>=0.1.0,<0.2`) for SQL transactions and owned-copy work, the copies behind `Relation.snapshot()` and materialisation scopes. The dependency runs one way: `mountainash[ibis]` imports this package, and this package never imports `mountainash`. Plain Polars or Narwhals work in `mountainash` does not import `mountainash-data` at all.
+The [`mountainash`](https://github.com/mountainash-io/mountainash) package uses connection adoption itself. Its `ibis` extra depends on `mountainash-data` for SQL transactions and owned-copy work, the copies behind `Relation.snapshot()` and materialisation scopes. The floor-only dependency (`mountainash-data>=0.1.0`) takes effect from the next `mountainash` release. The dependency runs one way: `mountainash[ibis]` imports this package, and this package never imports `mountainash`. Plain Polars or Narwhals work in `mountainash` does not import `mountainash-data` at all.
 
 When a relation over an Ibis table needs an owned copy, `mountainash` takes the relation's existing Ibis connection and wraps it with `IbisBackend.from_ibis_connection(..., owns_connection=False)`. Everything after that goes through this package's public API:
 
